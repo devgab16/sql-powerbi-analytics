@@ -2,10 +2,8 @@
 
 Record of the technical decisions made in this project and the reasoning behind each one.
 
-## 1. SQL before Python
-The starting point already included theoretical relational modeling
-(ER modeling, normalization), but no hands-on programming experience.
-Entry roles in iGaming (Data Analyst, Casino Content, Game Operations and others) list SQL as a required skill in most postings; Python usually appears as a differentiator, not an entry requirement. SQL is also the shortest path between the theory already mastered and a deliverable project. Python is planned for Project 2.
+## 1. SQL as the core tool
+Every metric in this project is computed directly in the database, close to the source data, so each number can be traced back to a query. SQL is a required skill in most entry-level data analyst postings, and the relational model (keys and normalization) is the foundation the rest of the project builds on.
 
 ## 2. Metrics are never columns
 GGR, NGR, churn, LTV, and bet count can all be derived from `bet_amount`
@@ -31,11 +29,8 @@ Generating all bets with the same timestamp would make that calculation
 impossible. The 2000 bets were randomly distributed across the last 90
 days using `generate_series` + a `CTE`, simulating a real history.
 
-## 6. Private repository until used in applications
-The repository stays private while the project is under construction, to
-avoid exposing incomplete work. Commit activity remains publicly visible
-on the GitHub profile via the "private contributions" setting, preserving
-the consistency history even while the content stays closed.
+## 6. Published once complete
+The repository was kept private while under construction and made public once the project and its documentation were complete.
 
 ## 7. Payout is not yet linked to per-game RTP
 The current `payout` generation uses a fixed random multiplier (0.85-1.10) applied uniformly across all games, regardless of each game's configured `rtp` value. A more accurate version would calculate `payout` using each game's actual RTP via a `JOIN` between `bets` and `games`. This is documented as a known simplification of the current dataset version, to be addressed in a future iteration.
